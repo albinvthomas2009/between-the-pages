@@ -1,0 +1,18 @@
+insert into works values ('1342','Pride and Prejudice','Jane Austen',1813,'Romance','English');
+insert into editions values ('1342.epub','1342','epub'),('1342.pdf','1342','pdf');
+insert into book_sources values ('1342','Project Gutenberg','https://www.gutenberg.org/ebooks/1342'),('1342','Standard Ebooks','https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice');
+insert into works values ('1260','Jane Eyre','Charlotte Brontë',1847,'Gothic','English');
+insert into editions values ('1260.epub','1260','epub'),('1260.pdf','1260','pdf');
+insert into book_sources values ('1260','Project Gutenberg','https://www.gutenberg.org/ebooks/1260'),('1260','Standard Ebooks','https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre');
+insert into works values ('11','Alice’s Adventures in Wonderland','Lewis Carroll',1865,'Fantasy','English');
+insert into editions values ('11.epub','11','epub'),('11.pdf','11','pdf');
+insert into book_sources values ('11','Project Gutenberg','https://www.gutenberg.org/ebooks/11'),('11','Standard Ebooks','https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel');
+insert into works values ('514','Little Women','Louisa May Alcott',1868,'Coming of age','English');
+insert into editions values ('514.epub','514','epub'),('514.pdf','514','pdf');
+insert into book_sources values ('514','Project Gutenberg','https://www.gutenberg.org/ebooks/514'),('514','Standard Ebooks','https://standardebooks.org/ebooks/louisa-may-alcott/little-women');
+insert into works values ('84','Frankenstein','Mary Shelley',1818,'Gothic','English');
+insert into editions values ('84.epub','84','epub'),('84.pdf','84','pdf');
+insert into book_sources values ('84','Project Gutenberg','https://www.gutenberg.org/ebooks/84'),('84','Standard Ebooks','https://standardebooks.org/ebooks/mary-shelley/frankenstein');
+insert into works values ('1661','The Adventures of Sherlock Holmes','Arthur Conan Doyle',1892,'Mystery','English');
+insert into editions values ('1661.epub','1661','epub'),('1661.pdf','1661','pdf');
+insert into book_sources values ('1661','Project Gutenberg','https://www.gutenberg.org/ebooks/1661'),('1661','Standard Ebooks','https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes');

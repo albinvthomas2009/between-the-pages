@@ -1,0 +1,21 @@
+-- Apply once after the existing catalog.sql. No table or policy changes.
+begin;
+insert into public.works(id,title,author,year,genre,language) values ('se35','The Time Machine','H. G. Wells',1895,'Science fiction','English') on conflict(id) do nothing;
+insert into public.editions(id,work_id,format) values ('se35.epub','se35','epub'),('se35.pdf','se35','pdf') on conflict(id) do nothing;
+insert into public.book_sources(work_id,provider,url) values ('se35','Standard Ebooks','https://standardebooks.org/ebooks/h-g-wells/the-time-machine') on conflict(work_id,provider) do nothing;
+insert into public.works(id,title,author,year,genre,language) values ('se36','The War of the Worlds','H. G. Wells',1898,'Science fiction','English') on conflict(id) do nothing;
+insert into public.editions(id,work_id,format) values ('se36.epub','se36','epub'),('se36.pdf','se36','pdf') on conflict(id) do nothing;
+insert into public.book_sources(work_id,provider,url) values ('se36','Standard Ebooks','https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds') on conflict(work_id,provider) do nothing;
+insert into public.works(id,title,author,year,genre,language) values ('pg43','The Strange Case of Dr. Jekyll and Mr. Hyde','Robert Louis Stevenson',1886,'Gothic','English') on conflict(id) do nothing;
+insert into public.editions(id,work_id,format) values ('pg43.epub','pg43','epub'),('pg43.pdf','pg43','pdf') on conflict(id) do nothing;
+insert into public.book_sources(work_id,provider,url) values ('pg43','Project Gutenberg','https://www.gutenberg.org/ebooks/43') on conflict(work_id,provider) do nothing;
+insert into public.works(id,title,author,year,genre,language) values ('pg174','The Picture of Dorian Gray','Oscar Wilde',1891,'Gothic','English') on conflict(id) do nothing;
+insert into public.editions(id,work_id,format) values ('pg174.epub','pg174','epub'),('pg174.pdf','pg174','pdf') on conflict(id) do nothing;
+insert into public.book_sources(work_id,provider,url) values ('pg174','Project Gutenberg','https://www.gutenberg.org/ebooks/174') on conflict(work_id,provider) do nothing;
+insert into public.works(id,title,author,year,genre,language) values ('pg120','Treasure Island','Robert Louis Stevenson',1883,'Adventure','English') on conflict(id) do nothing;
+insert into public.editions(id,work_id,format) values ('pg120.epub','pg120','epub'),('pg120.pdf','pg120','pdf') on conflict(id) do nothing;
+insert into public.book_sources(work_id,provider,url) values ('pg120','Project Gutenberg','https://www.gutenberg.org/ebooks/120') on conflict(work_id,provider) do nothing;
+insert into public.works(id,title,author,year,genre,language) values ('pg76','Adventures of Huckleberry Finn','Mark Twain',1884,'Adventure','English') on conflict(id) do nothing;
+insert into public.editions(id,work_id,format) values ('pg76.epub','pg76','epub'),('pg76.pdf','pg76','pdf') on conflict(id) do nothing;
+insert into public.book_sources(work_id,provider,url) values ('pg76','Project Gutenberg','https://www.gutenberg.org/ebooks/76') on conflict(work_id,provider) do nothing;
+commit;
