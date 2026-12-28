@@ -1,0 +1,345 @@
+[
+  {
+    "id": "pilot108.epub",
+    "format": "epub",
+    "byte_count": 261605,
+    "sha256": "c0bbaca8ae50ea93d32627a0ebe924950b45eb1dc37508392dc82db9e33d72c8",
+    "object_key": "v1/c0bbaca8ae50ea93d32627a0ebe924950b45eb1dc37508392dc82db9e33d72c8/pilot108.epub"
+  },
+  {
+    "id": "pilot113.epub",
+    "format": "epub",
+    "byte_count": 191112,
+    "sha256": "c3463a6a21d25d6ffa8b9db8961d20e50e0ae8a8ba315921c861f4f690a902d0",
+    "object_key": "v1/c3463a6a21d25d6ffa8b9db8961d20e50e0ae8a8ba315921c861f4f690a902d0/pilot113.epub"
+  },
+  {
+    "id": "pilot1400.epub",
+    "format": "epub",
+    "byte_count": 453659,
+    "sha256": "62049781a23edd2e861dbf70f387c595a385dec90b7db58527f857c6939314ac",
+    "object_key": "v1/62049781a23edd2e861dbf70f387c595a385dec90b7db58527f857c6939314ac/pilot1400.epub"
+  },
+  {
+    "id": "pilot141.epub",
+    "format": "epub",
+    "byte_count": 393536,
+    "sha256": "a835d178c3af1f709149981aa2b4132721b2b4aaf6d7dc9ecbbbfddd5d8dccc4",
+    "object_key": "v1/a835d178c3af1f709149981aa2b4132721b2b4aaf6d7dc9ecbbbfddd5d8dccc4/pilot141.epub"
+  },
+  {
+    "id": "pilot146.epub",
+    "format": "epub",
+    "byte_count": 160524,
+    "sha256": "eea7a530144f258d0bbbca32ada1ca0fd073aafe99a856c31310d49d6aa2f18c",
+    "object_key": "v1/eea7a530144f258d0bbbca32ada1ca0fd073aafe99a856c31310d49d6aa2f18c/pilot146.epub"
+  },
+  {
+    "id": "pilot155.epub",
+    "format": "epub",
+    "byte_count": 467363,
+    "sha256": "2499c316fa49c76c2d763c48f3bac7b5537e52a51c00cfb9dea42f9f66b7bed4",
+    "object_key": "v1/2499c316fa49c76c2d763c48f3bac7b5537e52a51c00cfb9dea42f9f66b7bed4/pilot155.epub"
+  },
+  {
+    "id": "pilot158.epub",
+    "format": "epub",
+    "byte_count": 398263,
+    "sha256": "b0002a965f668799ff85d42d68a46d76cf3c427396448e85f79579825a3a5e34",
+    "object_key": "v1/b0002a965f668799ff85d42d68a46d76cf3c427396448e85f79579825a3a5e34/pilot158.epub"
+  },
+  {
+    "id": "pilot159.epub",
+    "format": "epub",
+    "byte_count": 116403,
+    "sha256": "5002722ce383860ab49b854e82be0b188145632cba156364239af0010b92b023",
+    "object_key": "v1/5002722ce383860ab49b854e82be0b188145632cba156364239af0010b92b023/pilot159.epub"
+  },
+  {
+    "id": "pilot161.epub",
+    "format": "epub",
+    "byte_count": 307308,
+    "sha256": "50f7388bfca08ea4c9a7e3bcc977bdea65a469ea498b266f7adae1c38c57523a",
+    "object_key": "v1/50f7388bfca08ea4c9a7e3bcc977bdea65a469ea498b266f7adae1c38c57523a/pilot161.epub"
+  },
+  {
+    "id": "pilot209.epub",
+    "format": "epub",
+    "byte_count": 115135,
+    "sha256": "6b017885ed692575c573aca7889aa2e395b8c39b5d4b029cc82cce22e72b6907",
+    "object_key": "v1/6b017885ed692575c573aca7889aa2e395b8c39b5d4b029cc82cce22e72b6907/pilot209.epub"
+  },
+  {
+    "id": "pilot2097.epub",
+    "format": "epub",
+    "byte_count": 108179,
+    "sha256": "0a5a62178680145e9ad39a31f30431d2bcddfb8d4b9619060e786e8b98e2a9d0",
+    "object_key": "v1/0a5a62178680145e9ad39a31f30431d2bcddfb8d4b9619060e786e8b98e2a9d0/pilot2097.epub"
+  },
+  {
+    "id": "pilot215.epub",
+    "format": "epub",
+    "byte_count": 78311,
+    "sha256": "c33f2e91122012c335f5916ec17216f9d313b6266b7c9775b025b6b262e7ccb6",
+    "object_key": "v1/c33f2e91122012c335f5916ec17216f9d313b6266b7c9775b025b6b262e7ccb6/pilot215.epub"
+  },
+  {
+    "id": "pilot219.epub",
+    "format": "epub",
+    "byte_count": 90652,
+    "sha256": "eabdea35abba893383110d9c8f50ec78bd37afdbb6ca91bf8b7b08be635d12fa",
+    "object_key": "v1/eabdea35abba893383110d9c8f50ec78bd37afdbb6ca91bf8b7b08be635d12fa/pilot219.epub"
+  },
+  {
+    "id": "pilot236.epub",
+    "format": "epub",
+    "byte_count": 115319,
+    "sha256": "ffbceea266736d975db4f353f2506877ce45cebced6d4cc94f370ccdf00c732e",
+    "object_key": "v1/ffbceea266736d975db4f353f2506877ce45cebced6d4cc94f370ccdf00c732e/pilot236.epub"
+  },
+  {
+    "id": "pilot271.epub",
+    "format": "epub",
+    "byte_count": 153283,
+    "sha256": "1df791268452139cb4fedba9bcee75360e3275688131ebdbc6eff6f5c5c93d01",
+    "object_key": "v1/1df791268452139cb4fedba9bcee75360e3275688131ebdbc6eff6f5c5c93d01/pilot271.epub"
+  },
+  {
+    "id": "pilot2852.epub",
+    "format": "epub",
+    "byte_count": 146803,
+    "sha256": "7f22b7b115bcb572ceabae74138a4825f3b5dfa86a8ecb3b5dd8ec6f586f70ad",
+    "object_key": "v1/7f22b7b115bcb572ceabae74138a4825f3b5dfa86a8ecb3b5dd8ec6f586f70ad/pilot2852.epub"
+  },
+  {
+    "id": "pilot289.epub",
+    "format": "epub",
+    "byte_count": 147018,
+    "sha256": "6f8dac125fec93b505f92c501f9bf308d711db9d5ceea96c625c36ca1fb0ef0d",
+    "object_key": "v1/6f8dac125fec93b505f92c501f9bf308d711db9d5ceea96c625c36ca1fb0ef0d/pilot289.epub"
+  },
+  {
+    "id": "pilot345.epub",
+    "format": "epub",
+    "byte_count": 365444,
+    "sha256": "20fe5af9c51977f0b2cf7b09d6c38f4a1091bdd00a0683cf94bf17ceb56e0cc2",
+    "object_key": "v1/20fe5af9c51977f0b2cf7b09d6c38f4a1091bdd00a0683cf94bf17ceb56e0cc2/pilot345.epub"
+  },
+  {
+    "id": "pilot45.epub",
+    "format": "epub",
+    "byte_count": 260649,
+    "sha256": "a583d2e40e4d5a179146dc286720eee4d297019b503e043d0677c0d3edf87663",
+    "object_key": "v1/a583d2e40e4d5a179146dc286720eee4d297019b503e043d0677c0d3edf87663/pilot45.epub"
+  },
+  {
+    "id": "pilot46.epub",
+    "format": "epub",
+    "byte_count": 71473,
+    "sha256": "4956e2a8c5376b941832d7db70903f08a4b187589492f8e9a41facccfed8f763",
+    "object_key": "v1/4956e2a8c5376b941832d7db70903f08a4b187589492f8e9a41facccfed8f763/pilot46.epub"
+  },
+  {
+    "id": "pilot5230.epub",
+    "format": "epub",
+    "byte_count": 133534,
+    "sha256": "386b356a0b5909c58adc963f7797b50f274fda16add2bf3ccd6a22d5488fd38c",
+    "object_key": "v1/386b356a0b5909c58adc963f7797b50f274fda16add2bf3ccd6a22d5488fd38c/pilot5230.epub"
+  },
+  {
+    "id": "pilot55.epub",
+    "format": "epub",
+    "byte_count": 96002,
+    "sha256": "a1ccc6d67c975659c02e0f644f4098fa61ec39a1a8b71772e5d2ddf2c5a6665d",
+    "object_key": "v1/a1ccc6d67c975659c02e0f644f4098fa61ec39a1a8b71772e5d2ddf2c5a6665d/pilot55.epub"
+  },
+  {
+    "id": "pilot730.epub",
+    "format": "epub",
+    "byte_count": 413842,
+    "sha256": "d53d553cf71007c19cdfeac8adabd5393d183347411477abbd66280b9d9a98ed",
+    "object_key": "v1/d53d553cf71007c19cdfeac8adabd5393d183347411477abbd66280b9d9a98ed/pilot730.epub"
+  },
+  {
+    "id": "pilot902.epub",
+    "format": "epub",
+    "byte_count": 37230,
+    "sha256": "eeff90a0c9b47661c6abc0cc6160b5384487645a2acd2f34b521672644c34c63",
+    "object_key": "v1/eeff90a0c9b47661c6abc0cc6160b5384487645a2acd2f34b521672644c34c63/pilot902.epub"
+  },
+  {
+    "id": "pilot98.epub",
+    "format": "epub",
+    "byte_count": 342688,
+    "sha256": "af520d89b13a861438645322c63d38dd137a85039d6a5cc50e5eb400bd32704d",
+    "object_key": "v1/af520d89b13a861438645322c63d38dd137a85039d6a5cc50e5eb400bd32704d/pilot98.epub"
+  },
+  {
+    "id": "11.epub",
+    "format": "epub",
+    "byte_count": 63744,
+    "sha256": "040a6a497269f32452c62e70781f5625d33b2813a7020dc7571344aa0d085f00",
+    "object_key": "v1/040a6a497269f32452c62e70781f5625d33b2813a7020dc7571344aa0d085f00/11.epub"
+  },
+  {
+    "id": "11.pdf",
+    "format": "pdf",
+    "byte_count": 220939,
+    "sha256": "9aa068653f0d7897b8ce68e894e20b70b9b8e77d3a32d6a323080c8a4d65a4ec",
+    "object_key": "v1/9aa068653f0d7897b8ce68e894e20b70b9b8e77d3a32d6a323080c8a4d65a4ec/11.pdf"
+  },
+  {
+    "id": "1260.epub",
+    "format": "epub",
+    "byte_count": 455858,
+    "sha256": "45a3050da9b793dc105d843a73760a1f8ca0d46992696bd6dbbb3f090c543055",
+    "object_key": "v1/45a3050da9b793dc105d843a73760a1f8ca0d46992696bd6dbbb3f090c543055/1260.epub"
+  },
+  {
+    "id": "1260.pdf",
+    "format": "pdf",
+    "byte_count": 1409238,
+    "sha256": "46a3d7d5b35a77b6a481d277f7ea30faeab4b9f4bf86736e8a95da02893dbc82",
+    "object_key": "v1/46a3d7d5b35a77b6a481d277f7ea30faeab4b9f4bf86736e8a95da02893dbc82/1260.pdf"
+  },
+  {
+    "id": "1342.epub",
+    "format": "epub",
+    "byte_count": 310954,
+    "sha256": "fb0804daca5eb38fc377820fa128d3b41e0adf0c891da3560868af77a96d6be0",
+    "object_key": "v1/fb0804daca5eb38fc377820fa128d3b41e0adf0c891da3560868af77a96d6be0/1342.epub"
+  },
+  {
+    "id": "1342.pdf",
+    "format": "pdf",
+    "byte_count": 938743,
+    "sha256": "2064ce0b01d56da4f2f62e2d467a5a991df9d9846e856bc08cf666b5ae639849",
+    "object_key": "v1/2064ce0b01d56da4f2f62e2d467a5a991df9d9846e856bc08cf666b5ae639849/1342.pdf"
+  },
+  {
+    "id": "1661.epub",
+    "format": "epub",
+    "byte_count": 230390,
+    "sha256": "8c261aa62627c45fac954b555abff4e585241a4efd3d72e057afe530c9678d7b",
+    "object_key": "v1/8c261aa62627c45fac954b555abff4e585241a4efd3d72e057afe530c9678d7b/1661.epub"
+  },
+  {
+    "id": "1661.pdf",
+    "format": "pdf",
+    "byte_count": 783717,
+    "sha256": "5420fe3b9bda1a6577fb36e93f3645966eae31da4dd993124965f9cc774c07da",
+    "object_key": "v1/5420fe3b9bda1a6577fb36e93f3645966eae31da4dd993124965f9cc774c07da/1661.pdf"
+  },
+  {
+    "id": "514.epub",
+    "format": "epub",
+    "byte_count": 450124,
+    "sha256": "4d28a4762de35e8366e65265c50e56809fc66bf65caab643011ad068c0d252d9",
+    "object_key": "v1/4d28a4762de35e8366e65265c50e56809fc66bf65caab643011ad068c0d252d9/514.epub"
+  },
+  {
+    "id": "514.pdf",
+    "format": "pdf",
+    "byte_count": 1383572,
+    "sha256": "a4a64f9855a9acec455417b750d895cee798376e7f339e2adac88c84dbf09bda",
+    "object_key": "v1/a4a64f9855a9acec455417b750d895cee798376e7f339e2adac88c84dbf09bda/514.pdf"
+  },
+  {
+    "id": "84.epub",
+    "format": "epub",
+    "byte_count": 186831,
+    "sha256": "e6f8c1b77b328eff4758c54a35e8db1bcb4898133236c004935094db346f1f41",
+    "object_key": "v1/e6f8c1b77b328eff4758c54a35e8db1bcb4898133236c004935094db346f1f41/84.epub"
+  },
+  {
+    "id": "84.pdf",
+    "format": "pdf",
+    "byte_count": 564258,
+    "sha256": "a65804904ccc55eedbeebb0bc8456e1582ce1c65fe9243954ca644396cea1e43",
+    "object_key": "v1/a65804904ccc55eedbeebb0bc8456e1582ce1c65fe9243954ca644396cea1e43/84.pdf"
+  },
+  {
+    "id": "pg120.epub",
+    "format": "epub",
+    "byte_count": 171631,
+    "sha256": "e7dc3d781569c1de992c0e9dcd5a676678ae8f43cb4a11df7a1b351c0f3162e2",
+    "object_key": "v1/e7dc3d781569c1de992c0e9dcd5a676678ae8f43cb4a11df7a1b351c0f3162e2/pg120.epub"
+  },
+  {
+    "id": "pg120.pdf",
+    "format": "pdf",
+    "byte_count": 513339,
+    "sha256": "8b1115b1b47d9247b29952c6dcd2c491c65a4d5af8095499d4f29a80bc2709fe",
+    "object_key": "v1/8b1115b1b47d9247b29952c6dcd2c491c65a4d5af8095499d4f29a80bc2709fe/pg120.pdf"
+  },
+  {
+    "id": "pg174.epub",
+    "format": "epub",
+    "byte_count": 186750,
+    "sha256": "9b391f556a92c6b5e6a9a2a32cbace72cf922c5fc39c0f325bf1a0b1dbe2b814",
+    "object_key": "v1/9b391f556a92c6b5e6a9a2a32cbace72cf922c5fc39c0f325bf1a0b1dbe2b814/pg174.epub"
+  },
+  {
+    "id": "pg174.pdf",
+    "format": "pdf",
+    "byte_count": 596291,
+    "sha256": "b27d77f6020c366423420d173d999a139115d0e0ace6e901f57309ba5c5ffdcd",
+    "object_key": "v1/b27d77f6020c366423420d173d999a139115d0e0ace6e901f57309ba5c5ffdcd/pg174.pdf"
+  },
+  {
+    "id": "pg43.epub",
+    "format": "epub",
+    "byte_count": 63479,
+    "sha256": "d0248af4bfbc4f85da4616834d9f7995c301ded84bcbf82fbba683930f9791e4",
+    "object_key": "v1/d0248af4bfbc4f85da4616834d9f7995c301ded84bcbf82fbba683930f9791e4/pg43.epub"
+  },
+  {
+    "id": "pg43.pdf",
+    "format": "pdf",
+    "byte_count": 203490,
+    "sha256": "8a5ff8cbaf7e9f6eb27a8019a96814c1c036cb0abf0626986314f25b23b9b738",
+    "object_key": "v1/8a5ff8cbaf7e9f6eb27a8019a96814c1c036cb0abf0626986314f25b23b9b738/pg43.pdf"
+  },
+  {
+    "id": "pg76.epub",
+    "format": "epub",
+    "byte_count": 247303,
+    "sha256": "657a34cfe72dbf97c36c1f169dca1a3f8409b2e38787305526c4ed39fdd1d4d9",
+    "object_key": "v1/657a34cfe72dbf97c36c1f169dca1a3f8409b2e38787305526c4ed39fdd1d4d9/pg76.epub"
+  },
+  {
+    "id": "pg76.pdf",
+    "format": "pdf",
+    "byte_count": 765731,
+    "sha256": "ad9f9e2ea496d162661fd86761911b09db54420f3abb5b66a26203a35af97f95",
+    "object_key": "v1/ad9f9e2ea496d162661fd86761911b09db54420f3abb5b66a26203a35af97f95/pg76.pdf"
+  },
+  {
+    "id": "se35.epub",
+    "format": "epub",
+    "byte_count": 80553,
+    "sha256": "c3d31d2f72751eef37ae21350adcf12cc85967b08d3fd9e4d02292450d4ca338",
+    "object_key": "v1/c3d31d2f72751eef37ae21350adcf12cc85967b08d3fd9e4d02292450d4ca338/se35.epub"
+  },
+  {
+    "id": "se35.pdf",
+    "format": "pdf",
+    "byte_count": 252123,
+    "sha256": "5e16a766823f9ef64e4d486962a26dd9a265191a89bda29c669f6d157be0f2da",
+    "object_key": "v1/5e16a766823f9ef64e4d486962a26dd9a265191a89bda29c669f6d157be0f2da/se35.pdf"
+  },
+  {
+    "id": "se36.epub",
+    "format": "epub",
+    "byte_count": 153510,
+    "sha256": "c1f6cf495c57f88b26616e19db89e7345ed177d071b585eadc16b59265cc00fb",
+    "object_key": "v1/c1f6cf495c57f88b26616e19db89e7345ed177d071b585eadc16b59265cc00fb/se36.epub"
+  },
+  {
+    "id": "se36.pdf",
+    "format": "pdf",
+    "byte_count": 464406,
+    "sha256": "9a4e9978bb22de7587e58cbf301a27ee51e4150e9b707bc37a345bb362dc4a96",
+    "object_key": "v1/9a4e9978bb22de7587e58cbf301a27ee51e4150e9b707bc37a345bb362dc4a96/se36.pdf"
+  }
+]
