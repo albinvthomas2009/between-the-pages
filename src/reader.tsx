@@ -1,7 +1,7 @@
 import { loadEdition } from './catalog/registry'
 import { useEffect, useRef, useState, type MutableRefObject } from 'react'
 import { bookFor, type Position, type Mark, type Prefs } from './data'
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
+import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'
 import literata from '@fontsource-variable/literata/files/literata-latin-wght-normal.woff2?url'
 import cormorant from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url'
 import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
@@ -178,7 +178,7 @@ export function PdfReader(props: EngineProps) {
       resize(Math.floor(e.contentRect.width)),
     )
     ob.observe(host.current!)
-    void import('pdfjs-dist')
+    void import('pdfjs-dist/legacy/build/pdf.mjs')
       .then(async (pdf) => {
         if (closed) return
         pdf.GlobalWorkerOptions.workerSrc = pdfWorker

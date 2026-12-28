@@ -1,17 +1,17 @@
 # between the pages.
 
-A private reading room for two. The included books are self-contained library editions. The downloadable project has two distinct modes.
+A private reading room for two. The production reader supports 37 works in 49 editions (37 EPUB and 12 PDF). Local preview has 12 bundled works.
 
 ## GitHub Pages
 
 [Open the library](https://albinvthomas2009.github.io/between-the-pages/) · [Deployment history](https://github.com/albinvthomas2009/between-the-pages/actions/workflows/pages.yml)
 
-The public website serves a sign-in screen. Without Supabase configuration it shows a locked notice. Private reading data requires one of two pre-provisioned accounts. Repository source, illustrations, welcome text, book files and catalogue metadata are public. Other trusted projects on the same github.io origin can share browser storage, so consider a dedicated domain for stronger isolation.
+The public website serves a sign-in screen. Without Supabase configuration it shows a locked notice. Private reading data requires one of two pre-provisioned accounts. Repository source, illustrations, welcome text, catalogue metadata and the original 24 preview files are public. The Pages build excludes all book binaries. In production the app checks active edition_delivery rows and uses the signed-in session to fetch private btp-books objects. It verifies the exact key, format, byte count and SHA-256 before rendering. There is no static fallback. Other trusted projects on the same github.io origin can share browser storage, so consider a dedicated domain for stronger isolation.
 
 - Use Node 24. Run `npm ci`, `npm test`, `npm run build` and `node scripts/check-pages.mjs`. Run `npm run preview` and visit the printed URL with the `/between-the-pages/` path to serve the production build locally.
 - In the repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Allow the official GitHub actions used by .github/workflows/pages.yml. The build job reads the repository. Only the deploy job can write Pages and request a deployment ID token.
-- Use **Settings → Secrets and variables → Actions → Secrets → New repository secret** to set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Copy the HTTPS project URL and the sb_publishable_ key from Supabase. Both values become visible to the browser. Row-level policies enforce access. Never use a privileged credential. Missing both values gives a locked site. Invalid or partial settings fail the build.
-- Each push to main tests, builds and publishes dist, then checks the deployed HTML, assets, catalogue and sample EPUB and PDF. Changing secrets alone does not trigger a build. Use **Actions → Publish library → Run workflow → main** after saving them.
+- Use **Settings → Secrets and variables → Actions → Secrets → New repository secret** to set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Copy the HTTPS project URL and the sb_publishable_ key from Supabase. Both values become visible to the browser. Row-level policies enforce access. Never use a privileged credential. Missing values block the Actions build. An unconfigured local production build stays locked. Invalid or partial settings fail the build.
+- Each push to main tests, builds and publishes dist, then checks the deployed HTML, assets, catalogue and confirms sample static edition URLs return 404. Changing secrets alone does not trigger a build. Use **Actions → Publish library → Run workflow → main** after saving them.
 - The existing React tabs use fragment navigation. Direct links include [Library](https://albinvthomas2009.github.io/between-the-pages/#/library), [Our Shelf](https://albinvthomas2009.github.io/between-the-pages/#/our-shelf) and [Reading Room](https://albinvthomas2009.github.io/between-the-pages/#/reading-room). The browser requests the same index on refresh. Use the hash links, since bare subpaths have no server-side fallback.
 
 ## Try it on one computer
@@ -27,7 +27,13 @@ Open the local URL Vite prints. After entering the library as Dhwani, open the s
 
 Preview uses a single origin’s IndexedDB and BroadcastChannel. It is a local demonstration with switchable profiles and no authentication. It does not connect different browsers or devices. Avoid sensitive content here. Clearing site data deletes the local preview. The preview does not upload messages into production.
 
-## Connect two private accounts
+## Existing production project
+
+The configured project is emxueadnatxjtpnliaxb. An application release requires no SQL, account creation, uploads or changes to access policies. Preserve the existing membership, edition_delivery and private Storage configuration. The historical setup below covers only the original schema. It cannot reproduce the private catalogue by itself. Never rerun bootstrap SQL against production.
+
+## Original setup for a separate test project
+
+Use a separate checkout with its own project pin for testing against another backend.
 
 1. Create a fresh Supabase project. In Auth, disable new sign-ups, anonymous sign-ins and unneeded providers. Keep email enabled. Set the Magic Link email template to send a one-time code using `{{ .Token }}`, for example “Your reading room code is {{ .Token }}.” Configure production SMTP with a verified sender so both addresses can receive email. Set the Auth Site URL to https://albinvthomas2009.github.io/between-the-pages/ and allow that exact URL in the redirect list.
 2. In Auth → Users, create the two accounts with confirmed, verified addresses using the admin dashboard. If it asks for passwords, generate different long random ones. Readers use codes to sign in. Record the two **user UUIDs**. Never put a password, database URL, JWT signing secret, service role or secret key in the frontend.
@@ -44,7 +50,7 @@ npm run preview
 The production build stays locked when configuration is missing. The command named npm run preview serves the last built files, so run npm run build first. The development command and build:preview explicitly select local demonstration mode.
 
 6. Set both GitHub Actions secrets as described above and trigger a fresh deployment. Keep all SQL templates unchanged in Git. The preview build is for local testing only. GitHub Pages does not apply the optional Cloudflare _headers file.
-7. Open the Pages URL on both devices. Each reader enters their own invited email address and then the code sent to that inbox. Seat one sees Dhwani’s welcome on first sign-in. The app has no registration path. Attempts to request a code use shouldCreateUser=false. Membership is provisioned by the SQL administrator only. The production application and private data require both authentication and membership. Only the static shell, illustrations, fonts and public-domain editions ship with the website and may be requested directly. For a private network perimeter around these assets, restrict the host to the same two addresses as well.
+7. Open the Pages URL on both devices. Each reader enters their own invited email address and then the code sent to that inbox. Seat one sees Dhwani’s welcome on first sign-in. The app has no registration path. Attempts to request a code use shouldCreateUser=false. Membership is provisioned by the SQL administrator only. The production application and private data require both authentication and membership. The shell, illustrations, fonts and public metadata ship with the website. For a private network perimeter around these assets, restrict the host to the same two addresses as well.
 
 ## Verify before inviting anyone to use it
 
@@ -57,9 +63,9 @@ The production build stays locked when configuration is missing. The command nam
 
 React and TypeScript with Vite and custom CSS. src/data.ts separates the local and Supabase transports. src/room.tsx holds edition and follow state. src/reader.tsx renders EPUB.js and PDF.js with selectable text. src/chat.tsx handles text, replies, quotes, recording and playback. EPUB bookmarks and passages use CFIs. EPUB percentages approximate progress across chapters. PDF progress uses pages and selected passages include normalised rectangles. Font changes apply to reflowable EPUBs. Fixed-layout PDFs use zoom. The shelf’s Together list is shared. Favourites, saved books, history, highlights and bookmarks are personal. In-app notifications do not require push permissions. The two members can see each other’s profile preferences. Conversations and voice notes are access-controlled, not end-to-end encrypted.
 
-The tests cover packaged books, catalogue providers, deduplication, edition permissions, cache behaviour and database policies. PGlite executes the SQL against local stand-ins for Supabase Auth, Storage and Realtime. This does not test the hosted mail service, websocket delivery or actual microphone hardware. Test those after setup. Keep the Data API response cap at 500 rows or higher. Twelve books are bundled. The original IDs are unchanged. Popular keeps the library’s reading and sharing order and the Gutenberg download ranking. Recently added reverses library insertion order and sorts Gutenberg entries by issue date. Open Library uses its best matching edition.
+The tests cover packaged books, catalogue providers, deduplication, edition permissions, cache behaviour and database policies. PGlite executes the SQL against local stand-ins for Supabase Auth, Storage and Realtime. This does not test the hosted mail service, websocket delivery or actual microphone hardware. Test those after setup. Keep the Data API response cap at 500 rows or higher. The original IDs are unchanged. Search only lists editions that open in the reader.
 
-See [Catalogue-report.md](Catalogue-report.md) for coverage, rights, migration, cache refresh and test details.
+[Catalogue-report.md](Catalogue-report.md) describes the earlier discovery system. The current reader uses book-manifest.json, src/books.json, src/catalog/approved.json and pilot/catalogue.json.
 
 ## Texts and other editions
 
@@ -74,6 +80,6 @@ The library contains original English narrative texts, with chapter formatting, 
 | Frankenstein | Mary Shelley | 1851 | [84](https://www.gutenberg.org/ebooks/84) |
 | The Adventures of Sherlock Holmes | Arthur Conan Doyle | 1930 | [1661](https://www.gutenberg.org/ebooks/1661) |
 
-These lifetime-published works predate the end of the ordinary term under [India’s Copyright Act, section 22](https://copyright.gov.in/Copyright_Act_1957/chapter_v.html). See [Project Gutenberg’s permissions](https://www.gutenberg.org/policy/permission). Check local law before deploying elsewhere or adding editions, translations or illustrations. The independent library editions omit provider branding. Standard Ebooks links lead to provider editions. Two additional library texts were typeset from their public-domain English chapters. [Open Library search](https://openlibrary.org/dev/docs/api/search) is debounced, throttled and cached in memory and session storage. Search terms, filters, work and cover IDs may be sent to Open Library. Availability labels are metadata hints. Provider pages decide actual access, preview and borrowing. No restricted text is copied. The supplied readers accept only the curated editions.
+These lifetime-published works predate the end of the ordinary term under [India’s Copyright Act, section 22](https://copyright.gov.in/Copyright_Act_1957/chapter_v.html). See [Project Gutenberg’s permissions](https://www.gutenberg.org/policy/permission). Check local law before deploying elsewhere or adding editions, translations or illustrations. The independent library editions omit provider branding. See the catalogue entries for edition-specific source information and rights notices. The application provides in-app reading only.
 
 Book covers and the room illustration were made for this project. Fonts are self-hosted. License notices are in public/licenses.

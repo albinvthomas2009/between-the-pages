@@ -3,7 +3,7 @@ import { get, set, update, del } from 'idb-keyval'
 export { books, bookFor, resolve } from './catalog/registry'
 export type { Book } from './catalog/model'
 export const demo =
-  import.meta.env.MODE === 'preview' &&
+  (import.meta.env.MODE === 'preview' || import.meta.env.MODE === 'pilot') &&
   import.meta.env.VITE_LOCAL_PREVIEW === 'true'
 const url = import.meta.env.VITE_SUPABASE_URL,
   key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -90,7 +90,7 @@ const seed: Data = {
   highlights: [],
   shelf: [],
 }
-const localKey = 'btp-demo-v1'
+const localKey = import.meta.env.MODE === 'pilot' ? 'btp-pilot-v1' : 'btp-demo-v1'
 const bus = demo ? new BroadcastChannel(localKey) : null
 const keys: Record<Table, string[]> = {
   profiles: ['user_id'],
