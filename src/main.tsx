@@ -1,3 +1,5 @@
+import { privateDelivery } from './catalog/private'
+import { bindDelivery, refreshBooks, books } from './catalog/registry'
 import { routes, pageFor } from './routes'
 import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -38,8 +40,23 @@ function App() {
   )
   useEffect(() => {
     if (!db) return
-    const { data } = db.auth.onAuthStateChange((_, s) => auth(s?.user.id || ''))
-    return () => data.subscription.unsubscribe()
+    const client = db
+    let current = ''
+    const { data } = client.auth.onAuthStateChange((_, s) => {
+      const id = s?.user.id || ''
+      if (id !== current) {
+        current = id
+        bindDelivery(id ? privateDelivery(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, async () => {
+          const { data: { session } } = await client.auth.getSession()
+          return session?.user.id === id ? session.access_token : undefined
+        }) : undefined)
+      }
+      auth(id)
+    })
+    return () => {
+      data.subscription.unsubscribe()
+      bindDelivery()
+    }
   }, [])
   function logout() {
     if (demo) {
@@ -98,6 +115,15 @@ function Space({ uid, logout }: { uid: string; logout: () => void }) {
       try {
         const next = await read(uid, limit)
         if (stopped) return
+        if (!demo) {
+          try {
+            await refreshBooks()
+            fail('')
+          } catch {
+            fail('Could not refresh book access. Reconnect to retry.')
+          }
+        }
+        if (stopped) return
         const me = next.profiles.find((p) => p.user_id === uid)
         if (!me) {
           set(undefined)
@@ -120,7 +146,7 @@ function Space({ uid, logout }: { uid: string; logout: () => void }) {
           )
         last.current = m?.id || ''
         set(next)
-        fail('')
+        if (demo) fail('')
       } catch {
         if (!stopped)
           fail('Could not refresh your library. Check your connection.')
@@ -213,11 +239,11 @@ function Space({ uid, logout }: { uid: string; logout: () => void }) {
     choose({ edition, position, seq: Date.now() })
     go('Reading Room')
   }
-  const recent = d.reader_progress.sort((a, b) =>
+  const recent = d.reader_progress.filter(p => resolve(p.edition)).sort((a, b) =>
     b.updated_at.localeCompare(a.updated_at),
   )[0]
   const roomTarget = target || {
-    edition: recent?.edition || '1342.epub',
+    edition: recent?.edition || (resolve('1342.epub') ? '1342.epub' : books[0]?.editions[0]?.id || ''),
     seq: 0,
   }
   const isWelcome = !me.welcomed || welcome

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { display, languageName, type Edition } from './catalog/model'
+import { display, languageName } from './catalog/model'
 import { resolve } from './catalog/registry'
 import { summary } from './catalog/providers'
 import { description } from './catalog/openlibrary'
@@ -9,7 +9,6 @@ import {
   Heart,
   BookOpen,
   Users,
-  ExternalLink,
   MessageCircle,
 } from 'lucide-react'
 import { books, bookFor, write, type Book, time } from './data'
@@ -49,8 +48,8 @@ export function Grid({ list, format }: { list: Book[]; format?: string }) {
 }
 export function Home() {
   const { me, friend, d, go, open, live, online } = useApp()
-  const recent = d.reader_progress[0],
-    b = bookFor(recent?.edition || '1342')
+  const recent = d.reader_progress.find(p => resolve(p.edition)),
+    b = recent ? bookFor(recent.edition) : books.find(book => book.id === '1342') || books[0]
   const quote = d.messages
     .slice()
     .reverse()
@@ -68,7 +67,7 @@ export function Home() {
         </button>
       </section>
       <div className="homeRow">
-        <section className="currentBook panel">
+        {b ? <section className="currentBook panel">
           <Cover book={b} />
           <div>
             <div className="eyebrow">
@@ -86,12 +85,12 @@ export function Home() {
             )}
             <button
               className="primary"
-              onClick={() => open(recent?.edition || b.id + '.epub')}
+              onClick={() => open(recent?.edition || b.editions[0].id)}
             >
               {recent ? 'Resume reading' : 'Start reading'}
             </button>
           </div>
-        </section>
+        </section> : <section className="currentBook panel">No active editions are available yet.</section>}
         <section className="panel conversation">
           <div className="row">
             <span className={'dot ' + (online ? 'on' : '')} />
@@ -134,7 +133,7 @@ export function Home() {
       <Grid
         list={
           recent
-            ? [...new Set(d.reader_progress.map((p) => bookFor(p.edition)))]
+            ? [...new Set(d.reader_progress.filter(p => resolve(p.edition)).map((p) => bookFor(p.edition)))]
             : books.slice(0, 6)
         }
       />
@@ -249,9 +248,7 @@ export function Details({ b, close }: { b: Book; close: () => void }) {
               {e.format}
             </button>
           ) : (
-            <a className="out" href={e.url} target="_blank" rel="noreferrer">
-              {action(e)} <ExternalLink />
-            </a>
+            <small>Unavailable in this library</small>
           )}
           <details>
             <summary>Source and rights</summary>
@@ -262,27 +259,12 @@ export function Details({ b, close }: { b: Book; close: () => void }) {
               {e.rights.store ? 'permitted' : 'unverified'} · redistribution{' '}
               {e.rights.redistribute ? 'permitted' : 'unverified'}.
             </p>
-            <a href={e.url} target="_blank" rel="noreferrer">
-              {new URL(e.url).hostname} <ExternalLink />
-            </a>
+            <p className="meta">Source · {new URL(e.url).hostname}{new URL(e.url).pathname}</p>
           </details>
         </div>
       ))}
-      <p className="meta">
-        External access may vary by region, account and edition. Provider
-        metadata does not grant permission to copy a book.
-      </p>
     </Modal>
   )
-}
-function action(e: Edition) {
-  return e.status === 'BORROW'
-    ? 'Check borrowing'
-    : e.status === 'PREVIEW'
-      ? 'View preview'
-      : e.status === 'EXTERNAL'
-        ? 'Open provider'
-        : 'View record'
 }
 export function Shelf() {
   const { d, me, open, tryWrite, friend } = useApp(),
