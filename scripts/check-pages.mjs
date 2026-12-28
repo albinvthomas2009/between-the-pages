@@ -34,14 +34,25 @@ async function check() {
   assert.ok(counts.count > 50000)
   assert.equal((await get(base + 'catalog/gutenberg.bin')).readUInt16BE(), 0x1f8b)
   for (const dir of ['books', 'editions']) {
-    const files = target ? [dir === 'books' ? '1342.epub' : 'se35.pdf'] : await readdir('dist/' + dir)
-    for (const file of files) {
-      const data = await get(base + dir + '/' + file)
-      if (file.endsWith('.epub')) assert.equal(data.toString('ascii', 0, 2), 'PK')
-      if (file.endsWith('.pdf')) assert.equal(data.toString('ascii', 0, 5), '%PDF-')
+    for (let i=0;i<6;i++) assert.equal((await get(base + dir + '/cover' + i + '.webp')).toString('ascii',8,12),'WEBP')
+  }
+  if (target) {
+    for (const path of ['books/1342.epub','editions/se35.pdf','pilot/pilot158.epub']) {
+      const r = await fetch(new URL(base + path,target), {redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)})
+      assert.equal(r.status,404,'Unexpected public book response for ' + path)
+    }
+  } else {
+    for (const file of await readdir('dist',{recursive:true,withFileTypes:true})) {
+      if (!file.isFile()) continue
+      assert.doesNotMatch(file.name,/\.(pdf|epub|zip|sql|env|pem|key|map)$|^\.env/i)
+      const data=await readFile(file.parentPath+'/'+file.name)
+      assert.ok(!data.subarray(0,5).equals(Buffer.from('%PDF-')) && data.readUInt32LE(0)!==0x04034b50,file.name)
+      if (file.name.endsWith('.js')) {
+        assert.doesNotMatch(data.toString(),/sb_secret_[\w-]+|-----BEGIN [A-Z ]*PRIVATE KEY-----|local-fixture|btp-pilot-v1|btp-demo-v1|\/(?:books|editions|pilot)\/[a-z0-9]+\.(?:epub|pdf)/)
+      }
     }
   }
-  console.log('Verified HTML, assets, catalogue and reader files at', target?.href || 'dist')
+  console.log('Verified Pages assets and absence of public editions at',target?.href || 'dist')
 }
 for (let attempt = 1; ; attempt++) {
   try { await check(); break }
